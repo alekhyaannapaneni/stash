@@ -6,21 +6,22 @@
 import '@/global.css';
 
 import { Platform } from 'react-native';
+import { BrandColors } from './colors';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: BrandColors.forest,
+    background: BrandColors.cream,
+    backgroundElement: BrandColors.pistachio,
+    backgroundSelected: BrandColors.sage,
+    textSecondary: BrandColors.fern,
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: BrandColors.cream,
+    background: '#182B22',
+    backgroundElement: BrandColors.forest,
+    backgroundSelected: '#3C604A',
+    textSecondary: BrandColors.sage,
   },
 } as const;
 
@@ -63,3 +64,64 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+
+export const StashTheme = {
+    colors: {
+        background: '#F8F7EF',
+        primary: '#294C3B',
+        secondary: '#52775C',
+        sage: '#91AF88',
+        muted: '#68836A',
+        surface: '#E2EBD9',
+        gold: '#DAB76A',
+
+        text: '#294C3B',
+        textSecondary: '#68836A',
+        separator: '#DCE2D5',
+        inactive: '#9CA69A',
+        modal: '#FFFFFF',
+        destructive: '#B84A4A',
+    },
+
+    spacing: {
+        xs: 4,
+        sm: 8,
+        md: 12,
+        lg: 16,
+        xl: 24,
+        xxl: 32,
+        xxxl: 48,
+    },
+
+    typography: {
+        largeTitle: 34,
+        balance: 44,
+        sectionTitle: 22,
+        body: 17,
+        secondary: 15,
+        caption: 13,
+        tabLabel: 11,
+    },
+
+    radius: {
+        small: 8,
+        medium: 12,
+        large: 20,
+        full: 999,
+    },
+
+    icons: {
+        small: 16,
+        medium: 22,
+        navigation: 26,
+        large: 32,
+    },
+
+    layout: {
+        screenPadding: 24,
+        spendingBarHeight: 8,
+        rowMinHeight: 56,
+        maxContentWidth: 600,
+    },
+} as const;
