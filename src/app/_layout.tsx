@@ -1,10 +1,10 @@
-
 import { Stack } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import OpeningAnimation from '../components/branding/OpeningAnimation';
 import { StashTheme } from '../constants/theme';
+import { AuthProvider } from '../context/AuthContext';
 import { BudgetProvider } from '../context/BudgetContext';
 
 export default function RootLayout() {
@@ -23,30 +23,30 @@ export default function RootLayout() {
         return <View style={styles.container} />;
     }
 
-    if (showOpening) {
-        return (
-            <View style={styles.container}>
-                <OpeningAnimation
-                    onFinish={handleOpeningFinish}
-                />
-            </View>
-        );
-    }
-
     return (
-        <BudgetProvider>
-            <Stack
-                screenOptions={{
-                    headerShown: false,
-                    contentStyle: {
-                        backgroundColor:
-                            StashTheme.colors.background,
-                    },
-                }}
-            >
-                <Stack.Screen name="(tabs)" />
-            </Stack>
-        </BudgetProvider>
+        <AuthProvider>
+            {showOpening ? (
+                <View style={styles.container}>
+                    <OpeningAnimation
+                        onFinish={handleOpeningFinish}
+                    />
+                </View>
+            ) : (
+                <BudgetProvider>
+                    <Stack
+                        screenOptions={{
+                            headerShown: false,
+                            contentStyle: {
+                                backgroundColor:
+                                    StashTheme.colors.background,
+                            },
+                        }}
+                    >
+                        <Stack.Screen name="(tabs)" />
+                    </Stack>
+                </BudgetProvider>
+            )}
+        </AuthProvider>
     );
 }
 

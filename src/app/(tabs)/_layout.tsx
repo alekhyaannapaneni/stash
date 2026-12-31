@@ -75,6 +75,8 @@ export default function TabLayout() {
             screenOptions={{
                 headerShown: false,
 
+                tabBarShowLabel: true,
+
                 tabBarActiveTintColor:
                     StashTheme.colors.primary,
 
@@ -97,6 +99,8 @@ export default function TabLayout() {
                 options={{
                     title: 'Budget',
 
+                    tabBarLabel: 'Budget',
+
                     tabBarIcon: ({ focused }) => (
                         <WalletIcon
                             color={
@@ -114,6 +118,8 @@ export default function TabLayout() {
                 name="savings"
                 options={{
                     title: 'Savings',
+
+                    tabBarLabel: 'Savings',
 
                     tabBarIcon: ({ focused }) => (
                         <SavingsIcon
@@ -136,18 +142,21 @@ const styles = StyleSheet.create({
         backgroundColor: StashTheme.colors.background,
         borderTopColor: StashTheme.colors.separator,
         borderTopWidth: StyleSheet.hairlineWidth,
-        paddingTop: StashTheme.spacing.sm,
+        height: 76,
+        paddingTop: 8,
+        paddingBottom: 8,
         elevation: 0,
         shadowOpacity: 0,
     },
 
     label: {
-        fontSize: StashTheme.typography.tabLabel,
+        fontSize: 12,
         fontWeight: '500',
+        marginTop: 4,
     },
 
     item: {
-        paddingVertical: StashTheme.spacing.xs,
+        paddingVertical: 0,
     },
 
     scene: {
